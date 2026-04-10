@@ -1,4 +1,5 @@
 import ast
+import math
 import operator
 from datetime import datetime, timezone
 from urllib.parse import quote
@@ -17,13 +18,20 @@ _OPERATORS = {
 }
 
 
+def _safe_pow(base: float, exp: float) -> float:
+    if abs(exp) > 1000:
+        raise ValueError("Exponent too large")
+    return operator.pow(base, exp)
+
+
 def _safe_eval_node(node: ast.AST) -> float:
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
         return node.value
     if isinstance(node, ast.BinOp) and type(node.op) in _OPERATORS:
         left = _safe_eval_node(node.left)
         right = _safe_eval_node(node.right)
-        return _OPERATORS[type(node.op)](left, right)
+        op_fn = _safe_pow if isinstance(node.op, ast.Pow) else _OPERATORS[type(node.op)]
+        return op_fn(left, right)
     if isinstance(node, ast.UnaryOp) and type(node.op) in _OPERATORS:
         return _OPERATORS[type(node.op)](_safe_eval_node(node.operand))
     raise ValueError(f"Unsupported expression: {ast.dump(node)}")
@@ -32,7 +40,7 @@ def _safe_eval_node(node: ast.AST) -> float:
 def _safe_eval(expression: str) -> str:
     tree = ast.parse(expression.strip(), mode="eval")
     result = _safe_eval_node(tree.body)
-    if isinstance(result, float) and result == int(result):
+    if isinstance(result, float) and math.isfinite(result) and result == int(result):
         return str(int(result))
     return str(result)
 

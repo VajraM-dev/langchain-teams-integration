@@ -8,18 +8,9 @@ def test_settings_loads_from_env(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-api-key")
     monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/testdb")
 
-    # Force re-import to pick up env vars
-    import importlib
-    import app.config
-    importlib.reload(app.config)
     from app.config import Settings
 
-    s = Settings(
-        microsoft_app_id="test-app-id",
-        microsoft_app_password="test-app-password",
-        anthropic_api_key="test-api-key",
-        database_url="postgresql://localhost/testdb",
-    )
+    s = Settings()  # no explicit args — must load from env
     assert s.microsoft_app_id == "test-app-id"
     assert s.microsoft_app_password == "test-app-password"
     assert s.anthropic_api_key == "test-api-key"

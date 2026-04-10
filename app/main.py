@@ -7,11 +7,7 @@ from app.bot.adapter import create_adapter
 from app.bot.handler import TeamsBot
 from app.api.messages import router
 from app.config import settings
-
-try:
-    from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
-except ImportError:
-    AsyncPostgresSaver = None
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
 
 @asynccontextmanager
@@ -23,7 +19,11 @@ async def default_lifespan(app: FastAPI):
     app.state.bot = TeamsBot(agent)
     app.state.adapter = create_adapter()
 
-    yield
+    try:
+        yield
+    finally:
+        if hasattr(checkpointer, "conn") and checkpointer.conn:
+            await checkpointer.conn.close()
 
 
 def create_app(lifespan=None) -> FastAPI:

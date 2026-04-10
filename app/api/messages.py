@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
-from botbuilder.core import TurnContext
 from botbuilder.schema import Activity
 
 router = APIRouter()

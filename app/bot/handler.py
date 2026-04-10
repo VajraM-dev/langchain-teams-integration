@@ -17,10 +17,13 @@ class TeamsBot(ActivityHandler):
         conversation_id = turn_context.activity.conversation.id
         config = {"configurable": {"thread_id": conversation_id}}
 
-        result = await self.agent.ainvoke(
-            {"messages": [{"role": "user", "content": user_message}]},
-            config=config,
-        )
+        try:
+            result = await self.agent.ainvoke(
+                {"messages": [{"role": "user", "content": user_message}]},
+                config=config,
+            )
+            response_text = result["messages"][-1].content
+        except Exception:
+            response_text = "Sorry, something went wrong. Please try again."
 
-        response_text = result["messages"][-1].content
         await turn_context.send_activity(response_text)
