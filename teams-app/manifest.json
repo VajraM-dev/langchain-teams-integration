@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
   "manifestVersion": "1.17",
   "version": "1.0.0",
-  "id": "c9f41bf2-70ae-400d-bc9e-0956474e6a4f",
+  "id": "<app-id>",
   "developer": {
     "name": "Dev",
     "websiteUrl": "https://example.com",
@@ -24,7 +24,7 @@
   "accentColor": "#FFFFFF",
   "bots": [
     {
-      "botId": "c9f41bf2-70ae-400d-bc9e-0956474e6a4f",
+      "botId": "<bot-id-from-azure-bot-service>",
       "scopes": ["personal", "team", "groupChat"]
     }
   ]

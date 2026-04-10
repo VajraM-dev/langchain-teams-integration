@@ -32,7 +32,7 @@ async with AsyncPostgresSaver.from_conn_string(settings.database_url) as checkpo
 
 **Error:**
 ```
-psycopg.ProgrammingError: invalid percent-encoded token: "djpratz99%"
+psycopg.ProgrammingError: invalid percent-encoded token: "password%"
 ```
 
 **Root cause:** The `%` character in the Postgres password is interpreted as the start of a URL percent-encoding sequence (like `%20`). Connection strings are URLs, so special characters must be encoded.
@@ -40,10 +40,10 @@ psycopg.ProgrammingError: invalid percent-encoded token: "djpratz99%"
 **Fix:** Replace `%` with `%25` in the password portion of `DATABASE_URL`:
 ```
 # Before
-DATABASE_URL=postgresql://user:djpratz99%@localhost:5432/teams_bot
+DATABASE_URL=postgresql://user:password%@localhost:5432/teams_bot
 
 # After
-DATABASE_URL=postgresql://user:djpratz99%25@localhost:5432/teams_bot
+DATABASE_URL=postgresql://user:password%25@localhost:5432/teams_bot
 ```
 
 Other characters that need encoding: `@` → `%40`, `/` → `%2F`, `:` → `%3A`
