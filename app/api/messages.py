@@ -15,7 +15,7 @@ async def messages(request: Request) -> Response:
     bot = request.app.state.bot
 
     invoke_response = await adapter.process_activity(
-        auth_header, activity, bot.on_turn
+        activity, auth_header, bot.on_turn
     )
 
     if invoke_response:

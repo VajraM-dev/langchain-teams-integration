@@ -12,18 +12,14 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
 @asynccontextmanager
 async def default_lifespan(app: FastAPI):
-    checkpointer = AsyncPostgresSaver.from_conn_string(settings.database_url)
-    await checkpointer.setup()
+    async with AsyncPostgresSaver.from_conn_string(settings.database_url) as checkpointer:
+        await checkpointer.setup()
 
-    agent = create_bot_agent(checkpointer)
-    app.state.bot = TeamsBot(agent)
-    app.state.adapter = create_adapter()
+        agent = create_bot_agent(checkpointer)
+        app.state.bot = TeamsBot(agent)
+        app.state.adapter = create_adapter()
 
-    try:
         yield
-    finally:
-        if hasattr(checkpointer, "conn") and checkpointer.conn:
-            await checkpointer.conn.close()
 
 
 def create_app(lifespan=None) -> FastAPI:

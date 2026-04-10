@@ -7,6 +7,7 @@ def test_settings_loads_from_env(monkeypatch):
     monkeypatch.setenv("MICROSOFT_APP_PASSWORD", "test-app-password")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-api-key")
     monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/testdb")
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
     from app.config import Settings
 
@@ -18,10 +19,14 @@ def test_settings_loads_from_env(monkeypatch):
     assert s.database_url == "postgresql://localhost/testdb"
 
 
-def test_settings_default_model():
+def test_settings_default_model(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_MODEL", raising=False)
+
     from app.config import Settings
 
+    # Construct with _env_file=None to ignore .env and test the code default
     s = Settings(
+        _env_file=None,
         microsoft_app_id="x",
         microsoft_app_password="x",
         anthropic_api_key="x",

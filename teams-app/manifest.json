@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "c9f41bf2-70ae-400d-bc9e-0956474e6a4f",
+  "developer": {
+    "name": "Dev",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "LangChain Bot",
+    "full": "LangChain Bot for Teams"
+  },
+  "description": {
+    "short": "AI assistant powered by Claude",
+    "full": "A LangChain agent connected to Teams via Azure Bot Service"
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#FFFFFF",
+  "bots": [
+    {
+      "botId": "c9f41bf2-70ae-400d-bc9e-0956474e6a4f",
+      "scopes": ["personal", "team", "groupChat"]
+    }
+  ]
+}
